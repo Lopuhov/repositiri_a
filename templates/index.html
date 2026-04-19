@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="card">
+    <h1>GARDENer</h1>
+
+    <h3>Ваш помічник у садівництві</h3>
+
+    {% if error %}
+    <div class="error">{{ error }}</div>
+    {% endif %}
+
+    <div style="display: flex; gap: 10px;">
+
+        <div>
+            <form method="post" action="/add" enctype="multipart/form-data" class="form">
+                <div style="display: flex; gap: 10px;">
+                    <label>
+                        <input type="text" name="need1" placeholder="Введіть операцію" required>
+                    </label>
+                    <label>
+                        <input type="text" name="time" placeholder="Введіть назву рослини" required>
+                    </label>
+                </div>
+                <label>
+                    <input type="file" name="kartinka" accept="image/png, image/jpeg" required>
+                </label>
+                <button type="submit" class="button">Додати</button>
+            </form>
+        </div>
+
+        <div>
+        <h2>Список</h2>
+
+        {% for plant in plants %}
+        <div class="plant-item">
+            <div style="display: flex; gap: 10px; align-items: center;">
+                <p><strong>{{ plant.needs }}</strong></p>
+                <p>{{ plant.time }}</p>
+                {% if plant.image %}
+                <img src="{{ plant.image }}" alt="картинка рослини" style="max-width: 100px; max-height: 100px; border-radius: 8px;">
+                {% endif %}
+            </div>
+            <form method="post" action="/delete/{{ plant.id }}">
+                <button type="submit" class="button" style="background: #c0392b; padding: 8px 14px; font-size: 0.85rem;">Видалити</button>
+            </form>
+        </div>
+        {% endfor %}
+
+        {% if not plants %}
+        <p style="color: var(--muted);">Поки немає записів. Додайте першу рослину!</p>
+        {% endif %}
+
+        </div>
+
+    </div>
+
+
+
+
+    {% if user %}
+    <p class="subtitle" style="margin-top: 24px;">Ви увійшли як <strong>{{ user.username }}</strong>.</p>
+    <div class="actions">
+        <a class="button" href="/logout">Вийти</a>
+    </div>
+    {% else %}
+    <p class="subtitle" style="margin-top: 24px;">Зручний помічник при садівництві</p>
+    <div class="actions">
+        <a class="button" href="/register">Почати!</a>
+    </div>
+    {% endif %}
+</section>
+{% endblock %}

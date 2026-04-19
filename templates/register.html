@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="card form-card">
+    <h1>Регистрация</h1>
+    <p class="subtitle">Створіть нового юзера</p>
+
+    {% if error %}
+    <div class="error">{{ error }}</div>
+    {% endif %}
+
+    <form method="post" class="form">
+        <label>
+            <span>Логін</span>
+            <input type="text" name="username" placeholder="Введіть логін" required>
+        </label>
+        <label>
+            <span>Пароль</span>
+            <input type="password" name="password" placeholder="Введіть пароль" required>
+        </label>
+        <button type="submit" class="button">Зареєструватись</button>
+    </form>
+
+    <p class="switch-link">Вже є аккаунт? <a href="/login">Увійти</a></p>
+</section>
+{% endblock %}
